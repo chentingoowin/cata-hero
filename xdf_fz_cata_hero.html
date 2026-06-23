@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新东方福州学校CATA英雄榜</title>
+    <style>
+        :root {
+            --primary: #e85a1f;
+            --primary-dark: #c44a15;
+            --secondary: #2c3e50;
+            --accent: #f39c12;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --bg: #f5f6fa;
+            --card: #ffffff;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+            --border: #e0e0e0;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(232, 90, 31, 0.3);
+            position: relative;
+        }
+        
+        header h1 { font-size: 1.8rem; margin-bottom: 8px; }
+        header p { opacity: 0.9; font-size: 0.95rem; }
+        
+        .admin-gate {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.2s;
+        }
+        .admin-gate:hover { background: rgba(255,255,255,0.15); color: white; }
+        
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 16px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            text-decoration: none;
+            font-family: inherit;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+        .btn-secondary { background: var(--secondary); color: white; }
+        .btn-secondary:hover { background: #1a252f; }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-accent:hover { background: #d68910; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+        .btn-block { display: flex; width: 100%; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-danger:hover { background: #c0392b; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #219a52; }
+        .btn-gray { background: #ecf0f1; color: var(--text); }
+        .btn-gray:hover { background: #d5dbdb; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 600px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.4rem; }
+        }
+        
+        .role-card {
+            text-align: center;
+            padding: 40px 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .role-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+        .role-icon { font-size: 3rem; margin-bottom: 12px; }
+        
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text); }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.2s;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+        textarea { min-height: 100px; resize: vertical; }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 600;
+            color: var(--text-light);
+            background: var(--bg);
+            border: none;
+            font-size: 0.95rem;
+        }
+        .nav-tab.active { background: var(--primary); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 12px;
+        }
+        .upload-area:hover, .upload-area.has-file { border-color: var(--primary); background: rgba(232, 90, 31, 0.03); }
+        .upload-area img { max-width: 100%; max-height: 300px; border-radius: 8px; margin-top: 12px; }
+        .upload-area .placeholder { color: var(--text-light); }
+        .upload-area .placeholder-icon { font-size: 2rem; margin-bottom: 8px; }
+        
+        .editor-answer-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+        .editor-answer-option {
+            padding: 10px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .editor-answer-option:hover { border-color: var(--primary); color: var(--primary); }
+        .editor-answer-option.selected { background: var(--primary); color: white; border-color: var(--primary); }
+        
+        .question-display { margin-bottom: 24px; }
+        .question-display img { max-width: 100%; border-radius: 12px; border: 1px solid var(--border); }
+        .question-display .q-text { 
+            background: var(--bg); 
+            padding: 16px; 
+            border-radius: 12px; 
+            margin-bottom: 12px; 
+            font-size: 1.05rem; 
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+        .question-display .q-meta { margin-bottom: 12px; }
+        
+        .progress-bar { background: #e0e0e0; border-radius: 10px; height: 8px; overflow: hidden; margin-bottom: 20px; }
+        .progress-fill { background: linear-gradient(90deg, var(--primary), var(--accent)); height: 100%; border-radius: 10px; transition: width 0.3s; }
+        
+        .choice-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+        .choice-btn {
+            padding: 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.15s;
+        }
+        .choice-btn:hover { border-color: var(--primary); background: rgba(232, 90, 31, 0.05); }
+        .choice-btn.correct { background: rgba(39, 174, 96, 0.15); border-color: var(--success); color: var(--success); }
+        .choice-btn.wrong { background: rgba(231, 76, 60, 0.15); border-color: var(--danger); color: var(--danger); }
+        .choice-btn.my-answer { box-shadow: 0 0 0 3px var(--accent); }
+        
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-left: 8px; }
+        .badge-verbal { background: #e3f2fd; color: #1976d2; }
+        .badge-data { background: #e8f5e9; color: #388e3c; }
+        .badge-graph { background: #fff3e0; color: #f57c00; }
+        
+        .rank-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        .rank-table th, .rank-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        .rank-table th { font-weight: 700; color: var(--text-light); font-size: 0.85rem; text-transform: uppercase; }
+        .rank-table tr:hover { background: rgba(232, 90, 31, 0.03); }
+        .rank-1 { color: #FFD700; font-weight: 700; }
+        .rank-2 { color: #C0C0C0; font-weight: 700; }
+        .rank-3 { color: #CD7F32; font-weight: 700; }
+        
+        .tier-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .tier-bronze { background: #cd7f32; color: white; }
+        .tier-silver { background: #a0a0a0; color: white; }
+        .tier-gold { background: #daa520; color: white; }
+        .tier-platinum { background: #e5e4e2; color: #555; border: 1px solid #ccc; }
+        .tier-diamond { background: #b9f2ff; color: #0077be; }
+        .tier-king { background: linear-gradient(135deg, #FFD700, #FFA500); color: #4a0000; }
+        
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none; justify-content: center; align-items: center;
+            z-index: 1000; padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: white; border-radius: 16px; padding: 32px;
+            max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+        .modal.wide { max-width: 800px; }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .result-summary { text-align: center; padding: 24px; }
+        .result-score { font-size: 4rem; font-weight: 800; color: var(--primary); line-height: 1; }
+        .result-label { color: var(--text-light); margin-top: 8px; }
+        
+        .module-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+        .module-box { text-align: center; padding: 16px; border-radius: 12px; background: var(--bg); }
+        .module-box .score { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        
+        .awards-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0; }
+        .award-tag {
+            padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+            background: rgba(232, 90, 31, 0.1); color: var(--primary); border: 1px solid rgba(232, 90, 31, 0.2);
+        }
+        
+        .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .empty-state { text-align: center; padding: 40px; color: var(--text-light); }
+        
+        .session-list { display: flex; flex-direction: column; gap: 12px; }
+        .session-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px; border-radius: 12px; border: 2px solid var(--border);
+            cursor: pointer; transition: all 0.2s;
+        }
+        .session-item:hover { border-color: var(--primary); background: rgba(232, 90, 31, 0.03); }
+        .session-item.completed { border-color: var(--success); background: rgba(39, 174, 96, 0.05); }
+        
+        .back-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--text-light); cursor: pointer; margin-bottom: 16px; font-weight: 600; }
+        .back-btn:hover { color: var(--primary); }
+        .hidden { display: none !important; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
+        .stat-box { text-align: center; padding: 16px; border-radius: 12px; background: var(--bg); }
+        .stat-box .number { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+        .stat-box .label { font-size: 0.8rem; color: var(--text-light); margin-top: 4px; }
+        
+        .filter-row { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .filter-row select { width: auto; min-width: 150px; }
+        
+        .timer { text-align: center; font-size: 1.2rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; font-variant-numeric: tabular-nums; }
+        .question-nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; justify-content: center; }
+        .nav-dot {
+            width: 36px; height: 36px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; border: 2px solid var(--border);
+            cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s;
+        }
+        .nav-dot:hover { border-color: var(--primary); }
+        .nav-dot.answered { background: var(--primary); color: white; border-color: var(--primary); }
+        .nav-dot.current { box-shadow: 0 0 0 3px rgba(232, 90, 31, 0.3); }
+        
+        .footer-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+        .footer-actions-center { justify-content: center; }
+        
+        .q-text-input { width: 100%; min-height: 80px; padding: 12px; border: 2px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 1rem; resize: vertical; }
+        .q-text-input:focus { outline: none; border-color: var(--primary); }
+        
+        .explanation-box { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 12px; padding: 16px; margin-top: 12px; }
+        .explanation-box .title { font-weight: 700; color: #2e7d32; margin-bottom: 8px; }
+        .explanation-box .content { color: #1b5e20; white-space: pre-wrap; line-height: 1.8; }
+        .explanation-box img { max-width: 100%; border-radius: 8px; margin-top: 8px; }
+        
+        .toggle-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .toggle-row input[type="checkbox"] { width: auto; }
+        
+        .footer-note { text-align: center; padding: 20px; color: var(--text-light); font-size: 0.8rem; margin-top: 20px; }
+        
+        .q-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .q-overview-item {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            position: relative;
+        }
+        .q-overview-item:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .q-overview-item.active { border-color: var(--primary); background: rgba(232, 90, 31, 0.05); }
+        .q-overview-item.filled { border-color: var(--success); background: rgba(39, 174, 96, 0.05); }
+        .q-overview-item .q-num { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+        .q-overview-item .q-type { font-size: 0.75rem; color: var(--text-light); }
+        .q-overview-item .q-ans { font-size: 0.85rem; font-weight: 700; color: var(--success); margin-top: 4px; }
+        .q-overview-item .q-icons { font-size: 0.75rem; margin-top: 4px; }
+        .q-overview-item .edit-badge {
+            position: absolute; top: 4px; right: 4px;
+            font-size: 0.65rem; padding: 2px 6px; border-radius: 4px;
+            background: var(--primary); color: white; font-weight: 700;
+        }
+        
+        .editor-nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .editor-nav-row h3 { margin: 0; font-size: 1.1rem; }
+        .editor-nav-btns { display: flex; gap: 8px; }
+        
+        .completion-bar {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .completion-bar .fill {
+            height: 100%;
+            background: var(--success);
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+        
+        .remove-file-btn {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--danger);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        .sticky-bar {
+            position: sticky;
+            top: 0;
+            background: var(--card);
+            z-index: 10;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            margin: -24px -24px 20px -24px;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+        
+        .save-hint {
+            text-align: center;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .save-hint.show { opacity: 1; }
+        .save-hint.success { background: #d4edda; color: #155724; }
+        .save-hint.warn { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="admin-gate" onclick="openAdminGate()">🔒 管理员入口</div>
+        <h1>🎯 新东方福州学校CATA英雄榜</h1>
+        <p>福州学校人才发展 · 集团人才选拔备战计划</p>
+    </header>
+
+    <div class="container">
+        <!-- 首页 -->
+        <div id="page-home" class="page">
+            <div class="card" id="session-link-banner" style="display: none; background: linear-gradient(135deg, #e8f5e9, #d4edda); border-color: #a5d6a7; text-align: center;">
+                <div style="font-weight: 700; color: #2e7d32; font-size: 1.1rem; margin-bottom: 8px;">🎯 您收到一期新题！</div>
+                <div id="link-session-name" style="color: #1b5e20; margin-bottom: 12px;"></div>
+                <button class="btn btn-success" onclick="startLinkSession()" id="btn-start-link">立即开始答题</button>
+            </div>
+            
+            <div class="card" style="text-align: center; padding: 40px 24px;">
+                <h2 style="margin-bottom: 12px;">欢迎参加行测预热计划</h2>
+                <p style="color: var(--text-light); margin-bottom: 32px; font-size: 1.05rem; line-height: 1.8;">
+                    每周二、四上午10:00发布新题<br>
+                    累计段位，助您学习力 up！up！up！
+                </p>
+                
+                <div class="grid-2">
+                    <div class="card role-card" onclick="showPage('student')">
+                        <div class="role-icon">📝</div>
+                        <h3>我是学员</h3>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 8px;">开始答题、查看排行榜</p>
+                    </div>
+                    <div class="card role-card" onclick="showPage('leaderboard')">
+                        <div class="role-icon">🏆</div>
+                        <h3>排行榜</h3>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 8px;">查看个人与部门排名</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" id="current-tier-display" style="display: none;">
+                <div class="section-title">👤 我的信息</div>
+                <div class="stats-grid">
+                    <div class="stat-box"><div class="number" id="my-name">-</div><div class="label">姓名</div></div>
+                    <div class="stat-box"><div class="number" id="my-dept">-</div><div class="label">部门</div></div>
+                    <div class="stat-box"><div class="number" id="my-tier">-</div><div class="label">当前段位</div></div>
+                    <div class="stat-box"><div class="number" id="my-total">-</div><div class="label">累计答对</div></div>
+                </div>
+            </div>
+            
+            <div class="footer-note">新东方福州学校人才发展组</div>
+        </div>
+
+        <!-- 管理员页面 -->
+        <div id="page-admin" class="page hidden">
+            <div class="back-btn" onclick="showPage('home')">← 返回首页</div>
+            <div style="text-align: right; margin-bottom: 12px;">
+                <button class="btn btn-sm btn-outline" onclick="changeAdminPassword()">🔑 修改密码</button>
+                <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">退出管理</button>
+            </div>
+            
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchAdminTab('create')">📋 创建/编辑期数</button>
+                <button class="nav-tab" onclick="switchAdminTab('manage')">🗂️ 已有期数</button>
+                <button class="nav-tab" onclick="switchAdminTab('data')">📊 答题数据</button>
+                <button class="nav-tab" onclick="switchAdminTab('backup')">💾 备份数据</button>
+            </div>
+            
+            <!-- 创建/编辑期数 -->
+            <div id="admin-tab-create" class="tab-content active">
+                <!-- 步骤1：创建期数 -->
+                <div id="create-session-step" class="card">
+                    <div class="section-title">📋 创建新期数</div>
+                    <div class="form-group"><label>期数名称</label><input type="text" id="session-name" placeholder="如：第1期 7.23"></div>
+                    <div class="form-group"><label>发布日期</label><input type="date" id="session-date"></div>
+                    <button class="btn btn-primary" onclick="createSession()">创建并进入题目编辑器</button>
+                </div>
+                
+                <!-- 步骤2：题目编辑器 -->
+                <div id="question-editor-step" style="display: none;">
+                    <div class="card">
+                        <div class="sticky-bar">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                                <div>
+                                    <div style="font-weight: 700; font-size: 1.1rem;" id="editor-session-title">第X期</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 2px;">
+                                        已录入 <span id="editor-filled-count" style="color: var(--success); font-weight: 700;">0</span>/15 题
+                                        <span id="editor-complete-msg" style="color: var(--success); display: none;"> ✅ 本期已完成</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 8px;">
+                                    <button class="btn btn-sm btn-outline" onclick="backToSessionCreate()">返回列表</button>
+                                    <button class="btn btn-sm btn-success" onclick="finishSession()" id="btn-finish" style="display: none;">✅ 完成本期</button>
+                                </div>
+                            </div>
+                            <div class="completion-bar" style="margin-top: 10px;">
+                                <div class="fill" id="completion-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 15题概览网格 -->
+                        <div class="section-title" style="margin-top: 0;">📋 题目总览（点击任意题目编辑）</div>
+                        <div class="q-overview-grid" id="q-overview-grid"></div>
+                        
+                        <!-- 保存提示 -->
+                        <div id="save-hint" class="save-hint success"></div>
+                        
+                        <!-- 当前编辑的题目 -->
+                        <div id="active-question-editor" style="display: none; border-top: 2px dashed var(--border); padding-top: 24px; margin-top: 24px;">
+                            <div class="editor-nav-row">
+                                <h3>📝 正在编辑：第 <span id="edit-q-num">1</span> 题</h3>
+                                <div class="editor-nav-btns">
+                                    <button class="btn btn-sm btn-gray" onclick="goEditQuestion(-1)" id="btn-edit-prev">← 上一题</button>
+                                    <button class="btn btn-sm btn-gray" onclick="goEditQuestion(1)" id="btn-edit-next">下一题 →</button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>题型</label>
+                                <select id="edit-q-type">
+                                    <option value="言语理解">🗣️ 言语理解</option>
+                                    <option value="资料分析">📊 资料分析</option>
+                                    <option value="图形推理">🔷 图形推理</option>
+                                </select>
+                            </div>
+                            
+                            <!-- 题目文字 -->
+                            <div class="form-group">
+                                <div class="toggle-row"><input type="checkbox" id="edit-has-text" onchange="toggleEditText()"><label for="edit-has-text" style="margin: 0;">使用文字题目</label></div>
+                                <div id="edit-text-area" class="hidden">
+                                    <textarea id="edit-q-text" class="q-text-input" placeholder="在此输入题目文字内容..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- 题目图片 -->
+                            <div class="form-group">
+                                <div class="toggle-row"><input type="checkbox" id="edit-has-image" onchange="toggleEditImage()"><label for="edit-has-image" style="margin: 0;">使用图片题目</label></div>
+                                <div id="edit-image-area" class="hidden">
+                                    <div class="upload-area" onclick="document.getElementById('edit-q-image').click()">
+                                        <div class="placeholder" id="edit-upload-placeholder">
+                                            <div class="placeholder-icon">📷</div>
+                                            <p>点击上传题目截图</p>
+                                            <p style="font-size: 0.8rem; color: var(--text-light);">支持 JPG、PNG 格式</p>
+                                        </div>
+                                        <img id="edit-q-preview" class="hidden">
+                                        <input type="file" id="edit-q-image" accept="image/*" class="hidden" onchange="previewEditImage(this)">
+                                    </div>
+                                    <span class="remove-file-btn hidden" id="edit-remove-image" onclick="removeEditImage()">🗑️ 移除图片</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>正确答案</label>
+                                <div class="editor-answer-options">
+                                    <div class="editor-answer-option" id="edit-opt-A" onclick="selectEditAnswer('A')">A</div>
+                                    <div class="editor-answer-option" id="edit-opt-B" onclick="selectEditAnswer('B')">B</div>
+                                    <div class="editor-answer-option" id="edit-opt-C" onclick="selectEditAnswer('C')">C</div>
+                                    <div class="editor-answer-option" id="edit-opt-D" onclick="selectEditAnswer('D')">D</div>
+                                </div>
+                            </div>
+                            
+                            <!-- 答案解析 -->
+                            <div class="form-group" style="border-top: 1px dashed var(--border); padding-top: 16px; margin-top: 16px;">
+                                <div class="section-title">📖 答案解析（学员交卷后可见）</div>
+                                <div class="form-group">
+                                    <div class="toggle-row"><input type="checkbox" id="edit-has-exp-text" onchange="toggleEditExpText()"><label for="edit-has-exp-text" style="margin: 0;">文字解析</label></div>
+                                    <div id="edit-exp-text-area" class="hidden">
+                                        <textarea id="edit-q-explanation" class="q-text-input" placeholder="在此输入答案解析文字..."></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="toggle-row"><input type="checkbox" id="edit-has-exp-image" onchange="toggleEditExpImage()"><label for="edit-has-exp-image" style="margin: 0;">图片解析</label></div>
+                                    <div id="edit-exp-image-area" class="hidden">
+                                        <div class="upload-area" onclick="document.getElementById('edit-q-exp-image').click()">
+                                            <div class="placeholder" id="edit-exp-upload-placeholder">
+                                                <div class="placeholder-icon">🖼️</div>
+                                                <p>点击上传解析图片</p>
+                                            </div>
+                                            <img id="edit-q-exp-preview" class="hidden">
+                                            <input type="file" id="edit-q-exp-image" accept="image/*" class="hidden" onchange="previewEditExpImage(this)">
+                                        </div>
+                                        <span class="remove-file-btn hidden" id="edit-remove-exp-image" onclick="removeEditExpImage()">🗑️ 移除解析图片</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="footer-actions" style="margin-top: 24px;">
+                                <button class="btn btn-primary" onclick="saveEditQuestion()">💾 保存第 <span id="save-q-num">1</span> 题</button>
+                                <button class="btn btn-gray" onclick="goEditQuestion(-1)">← 保存并上一题</button>
+                                <button class="btn btn-gray" onclick="goEditQuestion(1)">保存并下一题 →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 已有期数 -->
+            <div id="admin-tab-manage" class="tab-content">
+                <div class="card">
+                    <div class="section-title">🗂️ 已有期数</div>
+                    <div id="manage-sessions-list" class="session-list"><div class="empty-state">暂无期数</div></div>
+                </div>
+            </div>
+            
+            <!-- 答题数据 -->
+            <div id="admin-tab-data" class="tab-content">
+                <div class="card">
+                    <div class="section-title">📊 答题记录</div>
+                    <div class="filter-row">
+                        <select id="data-session-filter" onchange="renderData()"><option value="">全部期数</option></select>
+                    </div>
+                    <div id="data-records"><div class="empty-state">暂无答题记录</div></div>
+                </div>
+            </div>
+            
+            <!-- 备份数据 -->
+            <div id="admin-tab-backup" class="tab-content">
+                <div class="card">
+                    <div class="section-title">💾 数据备份与恢复</div>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">重要！请定期导出数据备份，防止浏览器缓存清除导致数据丢失。</p>
+                    <div class="footer-actions">
+                        <button class="btn btn-primary" onclick="exportData()">📤 导出全部数据</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">📥 导入数据</button>
+                        <input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(this)">
+                    </div>
+                    <div style="margin-top: 16px; padding: 16px; background: #fff3e0; border-radius: 8px; font-size: 0.9rem; color: #e65100;">
+                        ⚠️ 提示：如果需要在多台设备或多人间同步数据，请使用「导出」功能，然后将JSON文件通过邮件/网盘共享，在另一台设备上「导入」。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 学员页面 -->
+        <div id="page-student" class="page hidden">
+            <div class="back-btn" onclick="showPage('home')">← 返回首页</div>
+            
+            <div id="student-auth" class="card">
+                <div class="section-title">👤 请先填写你的信息</div>
+                <div class="form-group">
+                    <label>姓名</label>
+                    <input type="text" id="student-name" placeholder="请输入真实姓名">
+                </div>
+                <div class="form-group">
+                    <label>部门</label>
+                    <select id="student-dept">
+                        <option value="">请选择部门</option>
+                        <option value="高中部">高中部</option>
+                        <option value="素养智学部">素养智学部</option>
+                        <option value="智慧学习部">智慧学习部</option>
+                        <option value="文旅部">文旅部</option>
+                        <option value="人力资源部">人力资源部</option>
+                        <option value="课程服务部">课程服务部</option>
+                        <option value="市场营销部">市场营销部</option>
+                        <option value="财务管理部">财务管理部</option>
+                        <option value="综合行政部">综合行政部</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="saveStudentInfo()">保存并开始</button>
+            </div>
+            
+            <div id="student-dashboard" class="hidden">
+                <div class="card" style="text-align: center;">
+                    <h3>欢迎，<span id="dash-name">学员</span>！</h3>
+                    <div class="stats-grid" style="margin-top: 16px;">
+                        <div class="stat-box"><div class="number" id="dash-tier">青铜</div><div class="label">当前段位</div></div>
+                        <div class="stat-box"><div class="number" id="dash-correct">0</div><div class="label">累计答对</div></div>
+                        <div class="stat-box"><div class="number" id="dash-sessions">0</div><div class="label">参与期数</div></div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="section-title">🎯 可选期数</div>
+                    <div id="student-sessions-list" class="session-list"><div class="empty-state">暂无可答题的期数，请等待管理员发布</div></div>
+                </div>
+                
+                <div style="margin-top: 16px; text-align: center;">
+                    <button class="btn btn-outline" onclick="showPage('leaderboard')">🏆 查看排行榜</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 答题页面 -->
+        <div id="page-exam" class="page hidden">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <div class="back-btn" onclick="endExam()" style="margin: 0;">← 退出答题</div>
+                    <div class="timer" id="exam-timer">00:00</div>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="exam-progress" style="width: 0%"></div></div>
+                <div id="exam-question-area"></div>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div id="page-result" class="page hidden">
+            <div class="card" style="text-align: center;">
+                <div class="result-summary">
+                    <div class="result-score" id="result-score">12/15</div>
+                    <div class="result-label">正确率：<span id="result-percent">80%</span></div>
+                    <div class="result-label">用时：<span id="result-time">14:32</span></div>
+                </div>
+                <div class="awards-list" id="result-awards"></div>
+                <div class="module-breakdown">
+                    <div class="module-box"><div class="score" id="res-verbal">4/5</div><div style="font-size: 0.8rem; color: var(--text-light);">言语理解</div></div>
+                    <div class="module-box"><div class="score" id="res-data">3/5</div><div style="font-size: 0.8rem; color: var(--text-light);">资料分析</div></div>
+                    <div class="module-box"><div class="score" id="res-graph">5/5</div><div style="font-size: 0.8rem; color: var(--text-light);">图形推理</div></div>
+                </div>
+                <div class="card" style="background: rgba(232, 90, 31, 0.05); margin: 16px 0;">
+                    <div style="font-weight: 700; color: var(--primary); margin-bottom: 8px;">📈 段位更新</div>
+                    <div id="tier-update">当前：白银学员（累计答对XX题）</div>
+                </div>
+                <div class="footer-actions footer-actions-center">
+                    <button class="btn btn-primary" onclick="showAnswers()">📖 查看答案解析</button>
+                    <button class="btn btn-outline" onclick="showPage('leaderboard')">🏆 查看排行榜</button>
+                    <button class="btn btn-secondary" onclick="showPage('student')">← 返回</button>
+                </div>
+            </div>
+            <div id="answer-review" class="hidden">
+                <div class="card"><div class="section-title">📖 答案解析</div><div id="answer-review-list"></div></div>
+            </div>
+        </div>
+
+        <!-- 排行榜页面 -->
+        <div id="page-leaderboard" class="page hidden">
+            <div class="back-btn" onclick="showPage('home')">← 返回首页</div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchLbTab('personal')">👤 个人榜</button>
+                <button class="nav-tab" onclick="switchLbTab('dept')">🏢 部门榜</button>
+                <button class="nav-tab" onclick="switchLbTab('tier')">👑 段位总榜</button>
+            </div>
+            <div class="card">
+                <div class="filter-row">
+                    <select id="lb-session" onchange="renderLeaderboard()"><option value="">全部期数</option></select>
+                    <select id="lb-dept" onchange="renderLeaderboard()">
+                        <option value="">全部部门</option>
+                        <option value="高中部">高中部</option>
+                        <option value="素养智学部">素养智学部</option>
+                        <option value="智慧学习部">智慧学习部</option>
+                        <option value="文旅部">文旅部</option>
+                        <option value="人力资源部">人力资源部</option>
+                        <option value="课程服务部">课程服务部</option>
+                        <option value="市场营销部">市场营销部</option>
+                        <option value="财务管理部">财务管理部</option>
+                        <option value="综合行政部">综合行政部</option>
+                    </select>
+                </div>
+            </div>
+            <div id="lb-tab-personal" class="tab-content active">
+                <div class="card"><div class="section-title">🏆 个人排名</div><div id="lb-personal-content"></div></div>
+            </div>
+            <div id="lb-tab-dept" class="tab-content">
+                <div class="card"><div class="section-title">🏢 部门排名</div><div id="lb-dept-content"></div></div>
+            </div>
+            <div id="lb-tab-tier" class="tab-content">
+                <div class="card"><div class="section-title">👑 段位总榜</div><div id="lb-tier-content"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div class="modal-overlay" id="modal-overlay"><div class="modal" id="modal-content"></div></div>
+
+<script>
+// ==================== 数据存储 ====================
+const DB = {
+    get: (key) => { try { return JSON.parse(localStorage.getItem('xdf_' + key)) || null; } catch { return null; } },
+    set: (key, value) => { localStorage.setItem('xdf_' + key, JSON.stringify(value)); },
+    init: () => {
+        if (!DB.get('sessions')) DB.set('sessions', []);
+        if (!DB.get('records')) DB.set('records', []);
+        if (!DB.get('cumulative')) DB.set('cumulative', {});
+        if (!DB.get('studentInfo')) DB.set('studentInfo', null);
+    }
+};
+DB.init();
+
+let targetSessionId = null; // 通过URL链接传入的目标期数ID
+
+// ==================== URL 链接参数解析 ====================
+function checkUrlSessionParam() {
+    const params = new URLSearchParams(window.location.search);
+    const sid = params.get('session');
+    if (!sid) return;
+    const sessions = DB.get('sessions') || [];
+    const session = sessions.find(s => s.id.toString() === sid);
+    if (!session) return;
+    const qCount = session.questions.filter(q => q.answer !== null).length;
+    if (qCount < 15) return; // 未完成的期数不显示
+    targetSessionId = session.id;
+    document.getElementById('session-link-banner').style.display = 'block';
+    document.getElementById('link-session-name').textContent = `📋 ${session.name} · 15题`;
+}
+
+function startLinkSession() {
+    if (!targetSessionId) return;
+    const info = DB.get('studentInfo');
+    if (!info) {
+        // 未填写信息，先到学员页面填写
+        showPage('student');
+        // 保存目标期数，等填写完信息后自动开始
+        const checkInterval = setInterval(() => {
+            const newInfo = DB.get('studentInfo');
+            if (newInfo) {
+                clearInterval(checkInterval);
+                startExam(targetSessionId);
+            }
+        }, 500);
+        // 10秒后自动清除轮询
+        setTimeout(() => clearInterval(checkInterval), 10000);
+    } else {
+        startExam(targetSessionId);
+    }
+}
+
+// ==================== 状态管理 ====================
+let currentSession = null;
+let currentQuestions = [];
+let currentAnswers = {};
+let examStartTime = 0;
+let examTimerInterval = null;
+let editingSessionId = null;
+let currentQuestionIndex = 0;
+let editCurrentImageBase64 = null;
+let editCurrentExpImageBase64 = null;
+let editCurrentQIndex = 0;
+
+const DEFAULT_ADMIN_PASSWORD = 'Fzadmin2024';
+
+// ==================== 页面导航 ====================
+function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    document.getElementById('page-' + page).classList.remove('hidden');
+    window.scrollTo(0, 0);
+    if (page === 'home') updateHomeDisplay();
+    if (page === 'admin') { renderManageSessions(); renderData(); updateSessionFilter(); }
+    if (page === 'student') renderStudentDashboard();
+    if (page === 'leaderboard') { updateLbSessionFilter(); renderLeaderboard(); }
+}
+
+function updateHomeDisplay() {
+    const info = DB.get('studentInfo');
+    if (info) {
+        document.getElementById('current-tier-display').style.display = 'block';
+        document.getElementById('my-name').textContent = info.name;
+        document.getElementById('my-dept').textContent = info.dept;
+        const cum = getCumulative(info.name);
+        const tier = getTier(cum.totalCorrect);
+        document.getElementById('my-tier').textContent = tier.name;
+        document.getElementById('my-tier').className = 'number tier-' + tier.class;
+        document.getElementById('my-total').textContent = cum.totalCorrect;
+    } else {
+        document.getElementById('current-tier-display').style.display = 'none';
+    }
+}
+
+// ==================== 管理员密码保护 ====================
+function openAdminGate() {
+    const savedPwd = DB.get('adminPassword');
+    if (!savedPwd) {
+        showModal(`
+            <div class="section-title">🔒 首次设置管理员密码</div>
+            <p style="color: var(--text-light); margin-bottom: 16px;">请设置管理员密码，后续进入管理后台需验证此密码。</p>
+            <div class="form-group">
+                <label>设置密码</label>
+                <input type="password" id="new-admin-pwd" placeholder="请输入密码">
+            </div>
+            <div class="form-group">
+                <label>确认密码</label>
+                <input type="password" id="confirm-admin-pwd" placeholder="请再次输入">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="setAdminPassword()">设置密码并进入</button>
+        `);
+    } else {
+        showModal(`
+            <div class="section-title">🔒 管理员验证</div>
+            <p style="color: var(--text-light); margin-bottom: 16px;">请输入管理员密码进入管理后台。</p>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="admin-pwd-input" placeholder="请输入密码">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="verifyAdminPassword()">验证并进入</button>
+        `);
+    }
+}
+
+function setAdminPassword() {
+    const pwd = document.getElementById('new-admin-pwd').value;
+    const confirm = document.getElementById('confirm-admin-pwd').value;
+    if (!pwd) { alert('请输入密码'); return; }
+    if (pwd !== confirm) { alert('两次密码不一致'); return; }
+    DB.set('adminPassword', pwd);
+    closeModal();
+    showPage('admin');
+}
+
+function verifyAdminPassword() {
+    const input = document.getElementById('admin-pwd-input').value;
+    const saved = DB.get('adminPassword') || DEFAULT_ADMIN_PASSWORD;
+    if (input === saved) {
+        closeModal();
+        showPage('admin');
+    } else {
+        alert('密码错误');
+    }
+}
+
+function changeAdminPassword() {
+    showModal(`
+        <div class="section-title">🔑 修改管理员密码</div>
+        <div class="form-group">
+            <label>新密码</label>
+            <input type="password" id="new-pwd" placeholder="请输入新密码">
+        </div>
+        <div class="form-group">
+            <label>确认新密码</label>
+            <input type="password" id="new-pwd-confirm" placeholder="请再次输入">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="doChangePassword()">确认修改</button>
+    `);
+}
+
+function doChangePassword() {
+    const pwd = document.getElementById('new-pwd').value;
+    const confirm = document.getElementById('new-pwd-confirm').value;
+    if (!pwd) { alert('请输入密码'); return; }
+    if (pwd !== confirm) { alert('两次密码不一致'); return; }
+    DB.set('adminPassword', pwd);
+    closeModal();
+    alert('密码已修改');
+}
+
+function logoutAdmin() {
+    showPage('home');
+}
+
+// ==================== 管理员功能 ====================
+function switchAdminTab(tab) {
+    document.querySelectorAll('#page-admin .nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('#page-admin .tab-content').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('admin-tab-' + tab).classList.add('active');
+    if (tab === 'manage') renderManageSessions();
+    if (tab === 'data') renderData();
+}
+
+// ==================== 创建期数 ====================
+function createSession() {
+    const name = document.getElementById('session-name').value.trim();
+    const date = document.getElementById('session-date').value;
+    if (!name) { alert('请输入期数名称'); return; }
+    
+    const sessions = DB.get('sessions') || [];
+    const existing = sessions.find(s => s.name === name && s.questions.filter(q => q.answer !== null).length < 15);
+    if (existing) {
+        if (confirm('已存在同名未完成的期数，是否继续编辑？')) {
+            enterEditor(existing.id);
+            return;
+        }
+    }
+    
+    const newSession = {
+        id: Date.now(),
+        name: name,
+        date: date || new Date().toISOString().split('T')[0],
+        questions: [],
+        createdAt: Date.now()
+    };
+    sessions.push(newSession);
+    DB.set('sessions', sessions);
+    enterEditor(newSession.id);
+}
+
+function enterEditor(sessionId) {
+    editingSessionId = sessionId;
+    const sessions = DB.get('sessions') || [];
+    const session = sessions.find(s => s.id === sessionId);
+    if (!session) return;
+    
+    // 初始化15个空题目占位
+    if (session.questions.length === 0) {
+        for (let i = 1; i <= 15; i++) {
+            session.questions.push({
+                id: i,
+                type: i <= 5 ? '言语理解' : (i <= 10 ? '资料分析' : '图形推理'),
+                text: null,
+                image: null,
+                answer: null,
+                explanation: null,
+                explanationImage: null
+            });
+        }
+        DB.set('sessions', sessions);
+    }
+    
+    document.getElementById('create-session-step').style.display = 'none';
+    document.getElementById('question-editor-step').style.display = 'block';
+    document.getElementById('editor-session-title').textContent = session.name;
+    
+    updateEditorOverview();
+    editCurrentQIndex = 0;
+    loadQuestionForEdit(0);
+    updateEditorNavButtons();
+    
+    // 确保编辑器区域显示
+    document.getElementById('active-question-editor').style.display = 'block';
+}
+
+function backToSessionCreate() {
+    if (!confirm('返回后当前编辑进度已保存，确认返回？')) return;
+    document.getElementById('create-session-step').style.display = 'block';
+    document.getElementById('question-editor-step').style.display = 'none';
+    document.getElementById('session-name').value = '';
+    document.getElementById('session-date').value = '';
+    editingSessionId = null;
+}
+
+function finishSession() {
+    const sessions = DB.get('sessions') || [];
+    const session = sessions.find(s => s.id === editingSessionId);
+    if (!session) return;
+    
+    const filled = session.questions.filter(q => q.answer !== null).length;
+    if (filled < 15) {
+        if (!confirm(`还有 ${15 - filled} 题未设置答案，确定要完成吗？完成后学员可开始答题。`)) return;
+    }
+    
+    alert('🎉 本期已完成！学员现在可以开始答题了。');
+    document.getElementById('create-session-step').style.display = 'block';
+    document.getElementById('question-editor-step').style.display = 'none';
+    editingSessionId = null;
+    renderManageSessions();
+}
+
+// ==================== 编辑器概览 ====================
+function updateEditorOverview() {
+    const sessions = DB.get('sessions') || [];
+    const session = sessions.find(s => s.id === editingSessionId);
+    if (!session) return;
+    
+    const filled = session.questions.filter(q => q.answer !== null).length;
+    document.getElementById('editor-filled-count').textContent = filled;
+    document.getElementById('completion-fill').style.width = (filled / 15 * 100) + '%';
+    
+    if (filled === 15) {
+        document.getElementById('editor-complete-msg').style.display = 'inline';
+        document.getElementById('btn-finish').style.display = 'inline-flex';
+    } else {
+        document.getElementById('editor-complete-msg').style.display = 'none';
+        document.getElementById('btn-finish').style.display = 'none';
+    }
+    
+    const grid = document.getElementById('q-overview-grid');
+    grid.innerHTML = session.questions.map((q, idx) => {
+        const isFilled = q.answer !== null;
+        const isActive = idx === editCurrentQIndex;
+        const typeEmoji = q.type === '言语理解' ? '🗣️' : q.type === '资料分析' ? '📊' : '🔷';
+        const icons = [];
+        if (q.text) icons.push('📝');
+        if (q.image) icons.push('📷');
+        if (q.explanation || q.explanationImage) icons.push('📖');
+        
+        return `
+            <div class="q-overview-item ${isFilled ? 'filled' : ''} ${isActive ? 'active' : ''}" onclick="selectQuestionFromOverview(${idx})">
+                ${isFilled ? '<span class="edit-badge">✓</span>' : ''}
+                <div class="q-num">${q.id}</div>
+                <div class="q-type">${typeEmoji} ${q.type}</div>
+                ${isFilled ? `<div class="q-ans">答案：${q.answer}</div>` : '<div class="q-type">未录入</div>'}
+                <div class="q-icons">${icons.join(' ')}</div>
+            </div>
+        `;
+    }).join('');
+}
+
+function selectQuestionFromOverview(index) {
+    // 先保存当前题目，再切换
+    if (editingSessionId !== null) {
+        doSaveCurrentQuestion();
+    }
+    editCurrentQIndex = index;
+    loadQuestionForEdit(index);
+    updateEditorOverview();
+    updateEditorNavButtons();
+    document.getElementById('active-question-editor').style.display = 'block';
+    window.scrollTo({ top: document.getElementById('active-question-editor').offsetTop - 100, behavior: 'smooth' });
+}
+
+// ==================== 加载题目到编辑器 ====================
+function loadQuestionForEdit(index) {
+    const sessions = DB.get('sessions') || [];
+    const session = sessions.find(s => s.id === editingSessionId);
+    if (!session) return;
+    const q = session.questions[index];
+    
+    document.getElementById('edit-q-num').textContent = q.id;
+    document.getElementById('save-q-num').textContent = q.id;
+    document.getElementById('edit-q-type').value = q.type || '言语理解';
+    
+    // 文字题目
+    const hasText = q.text !== null && q.text !== '';
+    document.getElementById('edit-has-text').checked = hasText;
+    document.getElementById('edit-text-area').classList.toggle('hidden', !hasText);
+    document.getElementById('edit-q-text').value = q.text || '';
+    
+    // 图片题目
+    const hasImage = q.image !== null;
+    document.getElementById('edit-has-image').checked = hasImage;
+    document.getElementById('edit-image-area').classList.toggle('hidden', !hasImage);
+    editCurrentImageBase64 = q.image;
+    if (hasImage && q.image) {
+        document.getElementById('edit-q-preview').src = q.image;
+        document.getElementById('edit-q-preview').classList.remove('hidden');
+        document.getElementById('edit-upload-placeholder').classList.add('hidden');
+        document.querySelector('#edit-image-area .upload-area').classList.add('has-file');
+        document.getElementById('edit-remove-image').classList.remove('hidden');
+    } else {
+        document.getElementById('edit-q-preview').classList.add('hidden');
+        document.getElementById('edit-upload-placeholder').classList.remove('hidden');
+        document.querySelector('#edit-image-area .upload-area').classList.remove('has-file');
+        document.getElementById('edit-remove-image').classList.add('hidden');
+    }
+    document.getElementById('edit-q-image').value = '';
+    
+    // 答案
+    document.querySelectorAll('.editor-answer-option').forEach(el => el.classList.remove('selected'));
+    if (q.answer) {
+        const opt = document.getElementById('edit-opt-' + q.answer);
+        if (opt) opt.classList.add('selected');
+    }
+    
+    // 解析文字
+    const hasExpText = q.explanation !== null && q.explanation !== '';
+    document.getElementById('edit-has-exp-text').checked = hasExpText;
+    document.getElementById('edit-exp-text-area').classList.toggle('hidden', !hasExpText);
+    document.getElementById('edit-q-explanation').value = q.explanation || '';
+    
+    // 解析图片
+    const hasExpImage = q.explanationImage !== null;
+    document.getElementById('edit-has-exp-image').checked = hasExpImage;
+    document.getElementById('edit-exp-image-area').classList.toggle('hidden', !hasExpImage);
+    editCurrentExpImageBase64 = q.explanationImage;
+    if (hasExpImage && q.explanationImage) {
+        document.getElementById('edit-q-exp-preview').src = q.explanationImage;
+        document.getElementById('edit-q-exp-preview').classList.remove('hidden');
+        document.getElementById('edit-exp-upload-placeholder').classList.add('hidden');
+        document.querySelector('#edit-exp-image-area .upload-area').classList.add('has-file');
+        document.getElementById('edit-remove-exp-image').classList.remove('hidden');
+    } else {
+        document.getElementById('edit-q-exp-preview').classList.add('hidden');
+        document.getElementById('edit-exp-upload-placeholder').classList.remove('hidden');
+        document.querySelector('#edit-exp-image-area .upload-area').classList.remove('has-file');
+        document.getElementById('edit-remove-exp-image').classList.add('hidden');
+    }
+    document.getElementById('edit-q-exp-image').value = '';
+    
+    document.getElementById('active-question-editor').style.display = 'block';
+}
+
+function updateEditorNavButtons() {
+    document.getElementById('btn-edit-prev').disabled = editCurrentQIndex === 0;
+    document.getElementById('btn-edit-next').disabled = editCurrentQIndex === 14;
+    document.getElementById('btn-edit-prev').style.opacity = editCurrentQIndex === 0 ? '0.5' : '1';
+    document.getElementById('btn-edit-next').style.opacity = editCurrentQIndex === 14 ? '0.5' : '1';
+}
+
+function toggleEditText() {
+    document.getElementById('edit-text-area').classList.toggle('hidden', !document.getElementById('edit-has-text').checked);
+}
+function toggleEditImage() {
+    document.getElementById('edit-image-area').classList.toggle('hidden', !document.getElementById('edit-has-image').checked);
+}
+function toggleEditExpText() {
+    document.getElementById('edit-exp-text-area').classList.toggle('hidden', !document.getElementById('edit-has-exp-text').checked);
+}
+function toggleEditExpImage() {
+    document.getElementById('edit-exp-image-area').classList.toggle('hidden', !document.getElementById('edit-has-exp-image').checked);
+}
+
+function previewEditImage(input) {
+    const file = input.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const maxWidth = 800;
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale; canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            editCurrentImageBase64 = canvas.toDataURL('image/jpeg', 0.7);
+            document.getElementById('edit-q-preview').src = editCurrentImageBase64;
+            document.getElementById('edit-q-preview').classList.remove('hidden');
+            document.getElementById('edit-upload-placeholder').classList.add('hidden');
+            document.querySelector('#edit-image-area .upload-area').classList.add('has-file');
+            document.getElementById('edit-remove-image').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function previewEditExpImage(input) {
+    const file = input.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const maxWidth = 800;
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale; canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            editCurrentExpImageBase64 = canvas.toDataURL('image/jpeg', 0.7);
+            document.getElementById('edit-q-exp-preview').src = editCurrentExpImageBase64;
+            document.getElementById('edit-q-exp-preview').classList.remove('hidden');
+            document.getElementById('edit-exp-upload-placeholder').classList.add('hidden');
+            document.querySelector('#edit-exp-image-area .upload-area').classList.add('has-file');
+            document.getElementById('edit-remove-exp-image').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function removeEditImage() {
+    editCurrentImageBase64 = null;
+    document.getElementById('edit-q-image').value = '';
+    document.getElementById('edit-q-preview').classList.add('hidden');
+    document.getElementById('edit-upload-placeholder').classList.remove('hidden');
+    document.querySelector('#edit-image-area .upload-area').classList.remove('has-file');
+    document.getElementById('edit-remove-image').classList.add('hidden');
+}
+
+function removeEditExpImage() {
+    editCurrentExpImageBase64 = null;
+    document.getElementById('edit-q-exp-image').value = '';
+    document.getElementById('edit-q-exp-preview').classList.add('hidden');
+    document.getElementById('edit-exp-upload-placeholder').classList.remove('hidden');
+    document.querySelector('#edit-exp-image-area .upload-area').classList.remove('has-file');
+    document.getElementById('edit-remove-exp-image').classList.add('hidden');
+}
+
+function selectEditAnswer(ans) {
+    document.querySelectorAll('.editor-answer-option').forEach(el => el.classList.remove('selected'));
+    event.target.classList.add('selected');
+}
+
+function getSelectedEditAnswer() {
+    const selected = document.querySelector('.editor-answer-option.selected');
+    return selected ? selected.textContent : null;
+}
+
+// ==================== 保存题目（核心） ====================
+function doSaveCurrentQuestion() {
+    const sessions = DB.get('sessions') || [];
+    const session = sessions.find(s => s.id === editingSessionId);
+    if (!session) return false;
+    
+    const hasText = document.getElementById('edit-has-text').checked;
+    const hasImage = document.getElementById('edit-has-image').checked;
+    const hasExpText = document.getElementById('edit-has-exp-text').checked;
+    const hasExpImage = document.getElementById('edit-has-exp-image').checked;
+    const answer = getSelectedEditAnswer();
+    
+    const q = session.questions[editCurrentQIndex];
+    q.type = document.getElementById('edit-q-type').value;
+    q.text = hasText ? document.getElementById('edit-q-text').value.trim() || null : null;
+    q.image = hasImage ? editCurrentImageBase64 : null;
+    q.answer = answer;
+    q.explanation = hasExpText ? document.getElementById('edit-q-explanation').value.trim() || null : null;
+    q.explanationImage = hasExpImage ? editCurrentExpImageBase64 : null;
+    
+    DB.set('sessions', sessions);
+    return true;
+}
+
+function saveEditQuestion() {
+    if (doSaveCurrentQuestion()) {
+        updateEditorOverview();
+        showSaveHint('✓ 第 ' + (editCurrentQIndex + 1) + ' 题已保存', 'success');
+    }
+}
+
+function goEditQuestion(delta) {
+    const newIndex = editCurrentQIndex + delta;
+    if (newIndex < 0 || newIndex > 14) return;
+    
+    // 保存当前
+    doSaveCurrentQuestion();
+    
+    // 切换
+    editCurrentQIndex = newIndex;
+    loadQuestionForEdit(editCurrentQIndex);
+    updateEditorOverview();
+    updateEditorNavButtons();
+    
+    showSaveHint('✓ 已保存，切换到第 ' + (editCurrentQIndex + 1) + ' 题', 'success');
+}
+
+function showSaveHint(text, type) {
+    const hint = document.getElementById('save-hint');
+    hint.textContent = text;
+    hint.className = 'save-hint show ' + type;
+    setTimeout(() => { hint.classList.remove('show'); }, 1500);
+}
+
+// ==================== 已有期数管理 ====================
+function renderManageSessions() {
+    const sessions = DB.get('sessions') || [];
+    const container = document.getElementById('manage-sessions-list');
+    if (sessions.length === 0) { container.innerHTML = '<div class="empty-state">暂无期数</div>'; return; }
+    
+    container.innerHTML = sessions.map(s => {
+        const qCount = s.questions.filter(q => q.answer !== null).length;
+        const isComplete = qCount === 15;
+        return `
+            <div class="session-item">
+                <div>
+                    <div style="font-weight: 700;">${s.name}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-light);">${s.date} · 已录入 ${qCount}/15 题 ${isComplete ? '✅' : ''}</div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-sm btn-primary" onclick="editExistingSession(${s.id})">编辑</button>
+                    <button class="btn btn-sm btn-outline" onclick="copySessionLink(${s.id})">🔗 链接</button>
+                    <button class="btn btn-sm btn-outline" style="color: var(--danger); border-color: var(--danger);" onclick="deleteSession(${s.id})">删除</button>
+                </div>
+            </div>`;
+    }).join('');
+}
+
+function editExistingSession(sessionId) {
+    enterEditor(sessionId);
+    switchAdminTab('create');
+}
+
+function copySessionLink(sessionId) {
+    const sessions = DB.get('sessions') || [];
+    const session = sessions.find(s => s.id === sessionId);
+    if (!session) { alert('期数不存在'); return; }
+    const qCount = session.questions.filter(q => q.answer !== null).length;
+    if (qCount < 15) {
+        alert('该期尚未完成录入，无法生成链接。请先完成15道题目的录入。');
+        return;
+    }
+    const pageUrl = window.location.href.split('?')[0].split('#')[0];
+    const link = pageUrl + '?session=' + sessionId;
+    navigator.clipboard.writeText(link).then(() => {
+        alert('链接已复制到剪贴板！\n\n' + link + '\n\n您可以直接转发给学员。');
+    }).catch(() => {
+        prompt('请手动复制以下链接发送给学员：', link);
+    });
+}
+
+function previewSession(sessionId) {
+    const sessions = DB.get('sessions') || [];
+    const session = sessions.find(s => s.id === sessionId);
+    if (!session) return;
+    let html = `<div class="section-title">📋 ${session.name}</div>`;
+    session.questions.forEach(q => {
+        const typeClass = q.type === '言语理解' ? 'verbal' : q.type === '资料分析' ? 'data' : 'graph';
+        const typeEmoji = q.type === '言语理解' ? '🗣️' : q.type === '资料分析' ? '📊' : '🔷';
+        html += `<div class="card" style="margin: 12px 0;">
+            <div style="margin-bottom: 8px;">
+                <span class="badge badge-${typeClass}">${typeEmoji} ${q.type}</span>
+                <span style="font-weight: 700;">第${q.id}题</span>
+                <span style="color: var(--success); margin-left: 8px;">答案：${q.answer || '未设置'}</span>
+            </div>
+            ${q.text ? `<div class="q-text" style="background: var(--bg); padding: 12px; border-radius: 8px; margin-bottom: 8px; white-space: pre-wrap;">${q.text}</div>` : ''}
+            ${q.image ? `<img src="${q.image}" style="max-width: 100%; border-radius: 8px; margin-bottom: 8px;">` : ''}
+            ${q.explanation || q.explanationImage ? `<div class="explanation-box"><div class="title">📖 解析</div>${q.explanation ? `<div class="content">${q.explanation}</div>` : ''}${q.explanationImage ? `<img src="${q.explanationImage}">` : ''}</div>` : ''}
+        </div>`;
+    });
+    showModal(html, true);
+}
+
+function deleteSession(sessionId) {
+    if (!confirm('确定删除这期题目吗？所有答题记录也将被删除！')) return;
+    let sessions = DB.get('sessions') || [];
+    sessions = sessions.filter(s => s.id !== sessionId);
+    DB.set('sessions', sessions);
+    let records = DB.get('records') || [];
+    records = records.filter(r => r.sessionId !== sessionId);
+    DB.set('records', records);
+    renderManageSessions(); renderData();
+}
+
+function renderData() {
+    const filterSession = document.getElementById('data-session-filter').value;
+    const records = DB.get('records') || [];
+    const sessions = DB.get('sessions') || [];
+    let filtered = records;
+    if (filterSession) filtered = records.filter(r => r.sessionId == filterSession);
+    const container = document.getElementById('data-records');
+    if (filtered.length === 0) { container.innerHTML = '<div class="empty-state">暂无答题记录</div>'; return; }
+    let html = `<table class="rank-table"><tr><th>期数</th><th>姓名</th><th>部门</th><th>得分</th><th>用时</th><th>时间</th></tr>`;
+    filtered.sort((a, b) => b.timestamp - a.timestamp).forEach(r => {
+        const session = sessions.find(s => s.id === r.sessionId);
+        const sessionName = session ? session.name : '未知';
+        const min = Math.floor(r.time / 60); const sec = r.time % 60;
+        html += `<tr><td>${sessionName}</td><td>${r.name}</td><td>${r.dept}</td><td><strong>${r.score}/15</strong></td><td>${min}分${sec}秒</td><td>${new Date(r.timestamp).toLocaleString()}</td></tr>`;
+    });
+    html += '</table>'; container.innerHTML = html;
+}
+
+function updateSessionFilter() {
+    const sessions = DB.get('sessions') || [];
+    const select = document.getElementById('data-session-filter');
+    select.innerHTML = '<option value="">全部期数</option>' + sessions.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+}
+
+// ==================== 学员功能 ====================
+function saveStudentInfo() {
+    const name = document.getElementById('student-name').value.trim();
+    const dept = document.getElementById('student-dept').value;
+    if (!name) { alert('请输入姓名'); return; }
+    if (!dept) { alert('请选择部门'); return; }
+    DB.set('studentInfo', { name, dept });
+    renderStudentDashboard();
+}
+
+function renderStudentDashboard() {
+    const info = DB.get('studentInfo');
+    if (!info) {
+        document.getElementById('student-auth').classList.remove('hidden');
+        document.getElementById('student-dashboard').classList.add('hidden');
+        return;
+    }
+    document.getElementById('student-auth').classList.add('hidden');
+    document.getElementById('student-dashboard').classList.remove('hidden');
+    document.getElementById('dash-name').textContent = info.name;
+    const cum = getCumulative(info.name);
+    const tier = getTier(cum.totalCorrect);
+    document.getElementById('dash-tier').textContent = tier.name;
+    document.getElementById('dash-tier').className = 'number tier-' + tier.class;
+    document.getElementById('dash-correct').textContent = cum.totalCorrect;
+    document.getElementById('dash-sessions').textContent = cum.sessionCount;
+    
+    const sessions = DB.get('sessions') || [];
+    const records = DB.get('records') || [];
+    const completedIds = records.filter(r => r.name === info.name).map(r => r.sessionId);
+    const available = sessions.filter(s => s.questions.length === 15 && s.questions.every(q => q.answer !== null));
+    const container = document.getElementById('student-sessions-list');
+    if (available.length === 0) { container.innerHTML = '<div class="empty-state">暂无可答题的期数，请等待管理员发布</div>'; return; }
+    container.innerHTML = available.map(s => {
+        const completed = completedIds.includes(s.id);
+        const record = records.find(r => r.name === info.name && r.sessionId === s.id);
+        return `
+            <div class="session-item ${completed ? 'completed' : ''}" onclick="${completed ? '' : 'startExam(' + s.id + ')'}">
+                <div>
+                    <div style="font-weight: 700;">${s.name}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-light);">${s.date} · 15题 · 言语/资料/图形各5题</div>
+                    ${completed ? `<div style="font-size: 0.85rem; color: var(--success); margin-top: 4px;">✅ 已完成：${record.score}/15</div>` : ''}
+                </div>
+                <div>${completed ? '<span style="color: var(--success); font-weight: 600;">已完成</span>' : '<button class="btn btn-sm btn-primary">开始答题</button>'}</div>
+            </div>`;
+    }).join('');
+}
+
+// ==================== 答题功能 ====================
+function startExam(sessionId) {
+    const sessions = DB.get('sessions') || [];
+    const session = sessions.find(s => s.id === sessionId);
+    if (!session || session.questions.length < 15) { alert('该期题目未录入完整'); return; }
+    currentSession = session; currentQuestions = session.questions; currentAnswers = {}; currentQuestionIndex = 0; examStartTime = Date.now();
+    showPage('exam'); startTimer(); renderQuestion();
+}
+
+function startTimer() {
+    clearInterval(examTimerInterval);
+    examTimerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+        const min = Math.floor(elapsed / 60).toString().padStart(2, '0');
+        const sec = (elapsed % 60).toString().padStart(2, '0');
+        document.getElementById('exam-timer').textContent = `${min}:${sec}`;
+    }, 1000);
+}
+
+function renderQuestion() {
+    const q = currentQuestions[currentQuestionIndex];
+    const progress = ((currentQuestionIndex + 1) / 15) * 100;
+    document.getElementById('exam-progress').style.width = progress + '%';
+    const typeClass = q.type === '言语理解' ? 'verbal' : q.type === '资料分析' ? 'data' : 'graph';
+    const typeEmoji = q.type === '言语理解' ? '🗣️' : q.type === '资料分析' ? '📊' : '🔷';
+    let navDots = '';
+    for (let i = 0; i < 15; i++) {
+        const answered = currentAnswers[currentQuestions[i].id] ? 'answered' : '';
+        const current = i === currentQuestionIndex ? 'current' : '';
+        navDots += `<div class="nav-dot ${answered} ${current}" onclick="jumpToQuestion(${i})">${i+1}</div>`;
+    }
+    const selected = currentAnswers[q.id] || '';
+    let questionContent = '';
+    if (q.text) questionContent += `<div class="q-text">${q.text}</div>`;
+    if (q.image) questionContent += `<img src="${q.image}" alt="题目${q.id}">`;
+    
+    document.getElementById('exam-question-area').innerHTML = `
+        <div class="question-display">
+            <div class="q-meta">
+                <span class="badge badge-${typeClass}">${typeEmoji} ${q.type}</span>
+                <span style="color: var(--text-light); font-size: 0.9rem; margin-left: 8px;">第 ${q.id}/15 题</span>
+            </div>
+            ${questionContent}
+        </div>
+        <div class="question-nav">${navDots}</div>
+        <div class="choice-buttons">
+            <button class="choice-btn ${selected === 'A' ? 'my-answer' : ''}" onclick="selectChoice('A')">A</button>
+            <button class="choice-btn ${selected === 'B' ? 'my-answer' : ''}" onclick="selectChoice('B')">B</button>
+            <button class="choice-btn ${selected === 'C' ? 'my-answer' : ''}" onclick="selectChoice('C')">C</button>
+            <button class="choice-btn ${selected === 'D' ? 'my-answer' : ''}" onclick="selectChoice('D')">D</button>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 24px;">
+            <button class="btn btn-outline ${currentQuestionIndex === 0 ? 'hidden' : ''}" onclick="prevQuestion()">← 上一题</button>
+            <button class="btn btn-primary" onclick="${currentQuestionIndex === 14 ? 'submitExam()' : 'nextQuestion()'}">${currentQuestionIndex === 14 ? '✅ 提交答卷' : '下一题 →'}</button>
+        </div>`;
+}
+
+function selectChoice(choice) { currentAnswers[currentQuestions[currentQuestionIndex].id] = choice; renderQuestion(); }
+function nextQuestion() { if (currentQuestionIndex < 14) { currentQuestionIndex++; renderQuestion(); } }
+function prevQuestion() { if (currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); } }
+function jumpToQuestion(index) { currentQuestionIndex = index; renderQuestion(); }
+function endExam() { if (!confirm('确定要退出答题吗？当前进度不会保存。')) return; clearInterval(examTimerInterval); showPage('student'); }
+
+function submitExam() {
+    const answered = Object.keys(currentAnswers).length;
+    if (answered < 15) { if (!confirm(`你还有 ${15 - answered} 题未作答，确定提交吗？`)) return; }
+    clearInterval(examTimerInterval);
+    const timeUsed = Math.floor((Date.now() - examStartTime) / 1000);
+    const info = DB.get('studentInfo'); if (!info) { alert('请先填写个人信息'); return; }
+    let score = 0; let verbalCorrect = 0, dataCorrect = 0, graphCorrect = 0;
+    currentQuestions.forEach(q => {
+        const userAns = currentAnswers[q.id];
+        if (userAns === q.answer) {
+            score++;
+            if (q.type === '言语理解') verbalCorrect++;
+            else if (q.type === '资料分析') dataCorrect++;
+            else if (q.type === '图形推理') graphCorrect++;
+        }
+    });
+    const records = DB.get('records') || [];
+    records.push({ id: Date.now(), sessionId: currentSession.id, name: info.name, dept: info.dept, answers: {...currentAnswers}, score, time: timeUsed, timestamp: Date.now() });
+    DB.set('records', records);
+    updateCumulative(info.name, score);
+    showResult(score, timeUsed, verbalCorrect, dataCorrect, graphCorrect);
+}
+
+function updateCumulative(name, score) {
+    const cum = DB.get('cumulative') || {};
+    if (!cum[name]) cum[name] = { totalCorrect: 0, totalQuestions: 0, sessionCount: 0, sessions: [] };
+    cum[name].totalCorrect += score; cum[name].totalQuestions += 15; cum[name].sessionCount += 1; cum[name].sessions.push(currentSession.id);
+    DB.set('cumulative', cum);
+}
+function getCumulative(name) { const cum = DB.get('cumulative') || {}; return cum[name] || { totalCorrect: 0, totalQuestions: 0, sessionCount: 0, sessions: [] }; }
+function getTier(totalCorrect) {
+    if (totalCorrect >= 450) return { name: '王者学员', class: 'king' };
+    if (totalCorrect >= 300) return { name: '钻石学员', class: 'diamond' };
+    if (totalCorrect >= 180) return { name: '铂金学员', class: 'platinum' };
+    if (totalCorrect >= 90) return { name: '黄金学员', class: 'gold' };
+    if (totalCorrect >= 30) return { name: '白银学员', class: 'silver' };
+    return { name: '青铜学员', class: 'bronze' };
+}
+
+// ==================== 结果展示 ====================
+function showResult(score, timeUsed, verbalCorrect, dataCorrect, graphCorrect) {
+    showPage('result');
+    document.getElementById('result-score').textContent = `${score}/15`;
+    document.getElementById('result-percent').textContent = Math.round(score/15*100) + '%';
+    const min = Math.floor(timeUsed / 60); const sec = timeUsed % 60;
+    document.getElementById('result-time').textContent = `${min}分${sec}秒`;
+    document.getElementById('res-verbal').textContent = `${verbalCorrect}/5`;
+    document.getElementById('res-data').textContent = `${dataCorrect}/5`;
+    document.getElementById('res-graph').textContent = `${graphCorrect}/5`;
+    const awards = [];
+    const percent = score / 15;
+    if (percent >= 0.8) awards.push('🏆 三科全通');
+    if (timeUsed <= 12 * 60 && percent >= 0.7) awards.push('⚡ 闪电战将');
+    if (verbalCorrect === 5) awards.push('🗣️ 言语大师');
+    if (dataCorrect === 5) awards.push('📊 数据猎手');
+    if (graphCorrect === 5) awards.push('🔷 图形直觉');
+    const records = DB.get('records') || [];
+    const info = DB.get('studentInfo');
+    const myRecords = records.filter(r => r.name === info.name && r.sessionId !== currentSession.id).sort((a, b) => b.timestamp - a.timestamp);
+    if (myRecords.length > 0) { const lastPercent = myRecords[0].score / 15; if (percent - lastPercent >= 0.15) awards.push('📈 逆风翻盘'); }
+    document.getElementById('result-awards').innerHTML = awards.length > 0 ? awards.map(a => `<span class="award-tag">${a}</span>`).join('') : '<span style="color: var(--text-light);">继续加油！</span>';
+    const cum = getCumulative(info.name);
+    const tier = getTier(cum.totalCorrect);
+    document.getElementById('tier-update').innerHTML = `当前段位：<span class="tier-badge tier-${tier.class}">${tier.name}</span>（累计答对 ${cum.totalCorrect} 题）`;
+    window.currentResult = { score, timeUsed, verbalCorrect, dataCorrect, graphCorrect };
+}
+
+function showAnswers() {
+    const reviewDiv = document.getElementById('answer-review');
+    reviewDiv.classList.remove('hidden');
+    let html = '';
+    currentQuestions.forEach((q, i) => {
+        const userAns = currentAnswers[q.id] || '未答';
+        const isCorrect = userAns === q.answer;
+        const typeClass = q.type === '言语理解' ? 'verbal' : q.type === '资料分析' ? 'data' : 'graph';
+        const typeEmoji = q.type === '言语理解' ? '🗣️' : q.type === '资料分析' ? '📊' : '🔷';
+        let qContent = '';
+        if (q.text) qContent += `<div class="q-text" style="background: var(--bg); padding: 12px; border-radius: 8px; margin-bottom: 12px; white-space: pre-wrap; font-size: 0.95rem;">${q.text}</div>`;
+        if (q.image) qContent += `<img src="${q.image}" style="max-width: 100%; border-radius: 8px; margin-bottom: 12px;">`;
+        let expContent = '';
+        if (q.explanation || q.explanationImage) {
+            expContent += `<div class="explanation-box"><div class="title">📖 答案解析</div>`;
+            if (q.explanation) expContent += `<div class="content">${q.explanation}</div>`;
+            if (q.explanationImage) expContent += `<img src="${q.explanationImage}">`;
+            expContent += `</div>`;
+        }
+        html += `
+            <div class="card" style="margin: 12px 0; border-left: 4px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+                <div style="margin-bottom: 8px;">
+                    <span class="badge badge-${typeClass}">${typeEmoji} ${q.type}</span>
+                    <span style="font-weight: 700; margin-left: 8px;">第${q.id}题</span>
+                    <span style="float: right; color: ${isCorrect ? 'var(--success)' : 'var(--danger)'}; font-weight: 700;">${isCorrect ? '✅ 正确' : '❌ 错误'}</span>
+                </div>
+                ${qContent}
+                <div style="display: flex; gap: 12px; font-size: 0.95rem; margin-bottom: 8px;">
+                    <div>你的答案：<strong style="color: ${isCorrect ? 'var(--success)' : 'var(--danger)'}">${userAns}</strong></div>
+                    <div>正确答案：<strong style="color: var(--success)">${q.answer}</strong></div>
+                </div>
+                ${expContent}
+            </div>`;
+    });
+    document.getElementById('answer-review-list').innerHTML = html;
+    window.scrollTo(0, reviewDiv.offsetTop);
+}
+
+// ==================== 排行榜 ====================
+function switchLbTab(tab) {
+    document.querySelectorAll('#page-leaderboard .nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('#page-leaderboard .tab-content').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('lb-tab-' + tab).classList.add('active');
+    renderLeaderboard();
+}
+function updateLbSessionFilter() {
+    const sessions = DB.get('sessions') || [];
+    const select = document.getElementById('lb-session');
+    select.innerHTML = '<option value="">全部期数</option>' + sessions.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+}
+function renderLeaderboard() {
+    const sessionFilter = document.getElementById('lb-session').value;
+    const deptFilter = document.getElementById('lb-dept').value;
+    const activeTab = document.querySelector('#page-leaderboard .nav-tab.active');
+    const tabName = activeTab ? activeTab.textContent.trim() : '个人榜';
+    if (tabName.includes('个人')) renderPersonalLB(sessionFilter, deptFilter);
+    else if (tabName.includes('部门')) renderDeptLB(sessionFilter);
+    else renderTierLB();
+}
+function renderPersonalLB(sessionFilter, deptFilter) {
+    const records = DB.get('records') || [];
+    let filtered = records;
+    if (sessionFilter) filtered = filtered.filter(r => r.sessionId == sessionFilter);
+    const bestByPerson = {};
+    filtered.forEach(r => {
+        const key = r.name;
+        if (!bestByPerson[key] || r.score > bestByPerson[key].score || (r.score === bestByPerson[key].score && r.time < bestByPerson[key].time)) {
+            bestByPerson[key] = r;
+        }
+    });
+    let list = Object.values(bestByPerson);
+    if (deptFilter) list = list.filter(r => r.dept === deptFilter);
+    list.sort((a, b) => { if (b.score !== a.score) return b.score - a.score; return a.time - b.time; });
+    const container = document.getElementById('lb-personal-content');
+    if (list.length === 0) { container.innerHTML = '<div class="empty-state">暂无数据</div>'; return; }
+    let html = `<table class="rank-table"><tr><th>排名</th><th>姓名</th><th>部门</th><th>得分</th><th>用时</th><th>段位</th></tr>`;
+    list.forEach((r, i) => {
+        const cum = getCumulative(r.name); const tier = getTier(cum.totalCorrect);
+        const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : '';
+        const min = Math.floor(r.time / 60); const sec = r.time % 60;
+        html += `<tr><td class="${rankClass}">${i < 3 ? ['🥇','🥈','🥉'][i] : i+1}</td><td><strong>${r.name}</strong></td><td>${r.dept}</td><td><strong>${r.score}/15</strong></td><td>${min}分${sec}秒</td><td><span class="tier-badge tier-${tier.class}">${tier.name}</span></td></tr>`;
+    });
+    html += '</table>'; container.innerHTML = html;
+}
+function renderDeptLB(sessionFilter) {
+    const records = DB.get('records') || [];
+    let filtered = records;
+    if (sessionFilter) filtered = filtered.filter(r => r.sessionId == sessionFilter);
+    const deptStats = {};
+    filtered.forEach(r => {
+        if (!deptStats[r.dept]) deptStats[r.dept] = { total: 0, count: 0, participants: new Set(), scores: [] };
+        deptStats[r.dept].total += r.score; deptStats[r.dept].count++; deptStats[r.dept].participants.add(r.name); deptStats[r.dept].scores.push(r.score);
+    });
+    const list = Object.entries(deptStats).map(([dept, stats]) => ({
+        dept, avgScore: stats.total / stats.count, participants: stats.participants.size, perfectCount: stats.scores.filter(s => s === 15).length
+    })).sort((a, b) => b.avgScore - a.avgScore);
+    const container = document.getElementById('lb-dept-content');
+    if (list.length === 0) { container.innerHTML = '<div class="empty-state">暂无数据</div>'; return; }
+    let html = `<table class="rank-table"><tr><th>排名</th><th>部门</th><th>参与人数</th><th>平均正确率</th><th>满分人数</th></tr>`;
+    list.forEach((d, i) => {
+        const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : '';
+        html += `<tr><td class="${rankClass}">${i+1}</td><td><strong>${d.dept}</strong></td><td>${d.participants}人</td><td><strong>${Math.round(d.avgScore/15*100)}%</strong></td><td>${d.perfectCount}人</td></tr>`;
+    });
+    html += '</table>'; container.innerHTML = html;
+}
+function renderTierLB() {
+    const cum = DB.get('cumulative') || {};
+    const list = Object.entries(cum).map(([name, data]) => ({ name, totalCorrect: data.totalCorrect, sessionCount: data.sessionCount, tier: getTier(data.totalCorrect) })).sort((a, b) => b.totalCorrect - a.totalCorrect);
+    const container = document.getElementById('lb-tier-content');
+    if (list.length === 0) { container.innerHTML = '<div class="empty-state">暂无数据</div>'; return; }
+    let html = `<table class="rank-table"><tr><th>排名</th><th>姓名</th><th>段位</th><th>累计答对</th><th>参与期数</th></tr>`;
+    list.forEach((p, i) => {
+        const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : '';
+        html += `<tr><td class="${rankClass}">${i+1}</td><td><strong>${p.name}</strong></td><td><span class="tier-badge tier-${p.tier.class}">${p.tier.name}</span></td><td><strong>${p.totalCorrect}</strong> 题</td><td>${p.sessionCount} 期</td></tr>`;
+    });
+    html += '</table>'; container.innerHTML = html;
+}
+
+// ==================== 数据备份 ====================
+function exportData() {
+    const data = { sessions: DB.get('sessions') || [], records: DB.get('records') || [], cumulative: DB.get('cumulative') || {}, exportTime: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = `xdf_fz_data_${new Date().toISOString().split('T')[0]}.json`; a.click(); URL.revokeObjectURL(url);
+    alert('数据已导出，请妥善保存JSON文件！');
+}
+function importData(input) {
+    const file = input.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            if (data.sessions) DB.set('sessions', data.sessions); if (data.records) DB.set('records', data.records); if (data.cumulative) DB.set('cumulative', data.cumulative);
+            alert('数据导入成功！'); renderManageSessions(); renderData();
+        } catch (err) { alert('导入失败：文件格式错误'); }
+    };
+    reader.readAsText(file); input.value = '';
+}
+
+// ==================== 弹窗工具 ====================
+function showModal(html, large) {
+    document.getElementById('modal-content').innerHTML = html + `<div style="text-align: center; margin-top: 20px;"><button class="btn btn-primary" onclick="closeModal()">关闭</button></div>`;
+    if (large) document.getElementById('modal-content').classList.add('wide'); else document.getElementById('modal-content').classList.remove('wide');
+    document.getElementById('modal-overlay').classList.add('active');
+}
+function closeModal() { document.getElementById('modal-overlay').classList.remove('active'); }
+document.getElementById('modal-overlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+
+// 初始化
+document.getElementById('session-date').value = new Date().toISOString().split('T')[0];
+updateHomeDisplay();
+checkUrlSessionParam();
+</script>
+</body>
+</html>
